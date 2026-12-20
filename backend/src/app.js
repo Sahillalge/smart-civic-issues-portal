@@ -26,7 +26,7 @@ app.use(morgan("dev"));
 app.use(cors({
   origin:[
     "http://localhost:5173",
-    "https://smart-civic-portal-frontend.onrender.com"
+    "https://smart-civic-issues-portal-1.onrender.com"
   ],
   credentials: true,
 }));
