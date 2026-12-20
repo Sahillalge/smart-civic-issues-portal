@@ -1,44 +1,42 @@
-// Place this file inside backend/src/ (same folder as server.js and .env),
-// then delete or move it out of source control after creating your admin.
 
 require("dotenv").config();
+
 const mongoose = require("mongoose");
-const bcrypt = require("bcryptjs");
 const User = require("./models/User");
 
-const ADMIN_NAME = "Sahil Lalge ";
-const ADMIN_EMAIL = "sahillalge2005@gmail.com"; // change this
-const ADMIN_PASSWORD = "123456"; // change this before running
-const ADMIN_ROLE = "superadmin"; // or "superadmin"
+const ADMIN_EMAIL = "sahillalge2005@gmail.com";
 
-const run = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
+async function createAdmin() {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("MongoDB connected");
 
-    const existing = await User.findOne({ email: ADMIN_EMAIL });
-    if (existing) {
-      console.log("A user with this email already exists:", existing.email);
-      process.exit(0);
+        const user = await User.findOne({
+            email: ADMIN_EMAIL.trim().toLowerCase()
+        });
+
+        if (!user) {
+            console.log("User not found:", ADMIN_EMAIL);
+            return;
+        }
+
+        console.log("User found:", user.email);
+        console.log("Previous role:", user.role);
+
+        user.role = "superadmin";
+
+        await user.save();
+
+        const updatedUser = await User.findById(user._id);
+
+        console.log("Updated role:", updatedUser.role);
+        console.log("SUPERADMIN ACCESS UPDATED SUCCESSFULLY");
+
+    } catch (error) {
+        console.error("Error:", error);
+    } finally {
+        await mongoose.disconnect();
     }
+}
 
-    // Hash the password the same way registerUser does — your User model
-    // has no pre-save hashing hook, so this must be done explicitly here.
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, salt);
-
-    const admin = await User.create({
-      name: ADMIN_NAME,
-      email: ADMIN_EMAIL,
-      password: hashedPassword,
-      role: ADMIN_ROLE,
-    });
-
-    console.log("Admin user created:", admin.email, admin.role);
-    process.exit(0);
-  } catch (error) {
-    console.error("Failed to create admin:", error.message);
-    process.exit(1);
-  }
-};
-
-run();
+createAdmin();
