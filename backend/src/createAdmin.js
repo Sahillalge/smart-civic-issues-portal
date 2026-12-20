@@ -6,10 +6,10 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const User = require("./models/User");
 
-const ADMIN_NAME = "Admin";
-const ADMIN_EMAIL = "admin@smartcivicportal.com"; // change this
-const ADMIN_PASSWORD = "ChangeThisPassword123!"; // change this before running
-const ADMIN_ROLE = "admin"; // or "superadmin"
+const ADMIN_NAME = "Sahil Lalge";
+const ADMIN_EMAIL = "sahillalge2005@gmail.com"; // change this
+const ADMIN_PASSWORD = "123456"; // change this before running
+const ADMIN_ROLE = "superadmin"; // or "superadmin"
 
 const run = async () => {
   try {
