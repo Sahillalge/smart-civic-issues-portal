@@ -1,80 +1,192 @@
 # 🏛️ Smart Civic Issue Reporting & Resolution Portal
 
-LIVE LINK - https://smart-civic-portal-frontend.onrender.com
+A Full-Stack MERN Application for Citizen Complaint Reporting, Tracking, and Resolution.
 
-A full-stack MERN application that enables citizens to report civic issues such as potholes, garbage accumulation, water leakage, streetlight failures, drainage problems, illegal parking, and other public concerns. The platform allows administrators to efficiently manage, track, and resolve complaints while keeping citizens informed through real-time updates and notifications.
+🔗 **Live Demo:** [https://smart-civic-portal-frontend.onrender.com](https://smart-civic-portal-frontend.onrender.com)
 
----
+## 📌 Project Overview
 
-# 🚀 Features
+The **Smart Civic Issue Reporting & Resolution Portal** is a full-stack web application designed to bridge the gap between citizens and local administration by providing a centralized platform to report, monitor, and resolve civic issues.
 
-## 👤 Citizen Features
+Citizens can report public problems such as potholes, garbage accumulation, water leakage, streetlight failures, drainage issues, illegal parking, and other community concerns.
 
-* User Registration & Login (JWT Authentication)
-* Create Civic Complaints
-* Upload Images/Videos
-* Track Complaint Status
-* View Complaint History
-* Comment on Complaints
-* Upvote Existing Complaints
-* Search & Filter Complaints
-* View Resolution Proof Uploaded by Admin
-* Real-Time Status Notifications
+The platform enables administrators to efficiently manage complaints, update their status, upload resolution proof, and maintain transparency throughout the complaint resolution process.
 
----
+The application uses real-time notifications to keep citizens informed about complaint updates and provides community features such as comments, upvotes, and complaint search.
 
-## 👨‍💼 Admin Features
+## 🎯 Project Objectives
 
-* Admin Dashboard
-* View All Complaints
-* Filter Complaints by Status & Category
-* Update Complaint Status
-* Upload Resolution Proof
-* Manage Users
-* Activate/Deactivate Users
-* Change User Roles
-* Delete Users
-* Analytics & Reporting
+- Provide a simple and accessible platform for reporting civic issues.
+- Improve communication between citizens and administrators.
+- Enable transparent complaint tracking and resolution.
+- Reduce delays in addressing public infrastructure problems.
+- Encourage community participation through comments and upvotes.
+- Maintain accountability through complaint history and resolution proof.
 
----
+## 🚀 Features & Functionality
 
-# 🛠️ Tech Stack
+### 👤 Citizen Features
 
-## Frontend
+- User Registration and Login with JWT Authentication
+- Create and Submit Civic Complaints
+- Upload Images and Videos as Complaint Evidence
+- Track Complaint Status in Real Time
+- View Personal Complaint History
+- Comment on Existing Complaints
+- Upvote Community Complaints
+- Search and Filter Complaints
+- View Resolution Proof Uploaded by Administrators
+- Receive Email and Real-Time Notifications
 
-* React.js
-* React Router DOM
-* Redux Toolkit
-* Axios
-* React Hook Form
-* Tailwind CSS
-* React Hot Toast
+### 👨‍💼 Admin Features
 
-## Backend
+- Admin Dashboard for Complaint Management
+- View All Registered Complaints
+- Filter Complaints by Status and Category
+- Update Complaint Status
+- Upload Resolution Proof
+- Manage Registered Users
+- Activate and Deactivate User Accounts
+- Change User Roles
+- Delete Users
+- Analytics and Reporting
 
-* Node.js
-* Express.js
-* JWT Authentication
-* Mongoose
-* Multer
-* Socket.io
-* Nodemailer
+### 🔐 Authentication & Authorization
 
-## Database
+The application uses **JSON Web Token (JWT)** authentication to secure user sessions and protected resources.
 
-* MongoDB Atlas
+Role-Based Access Control (RBAC) restricts access to specific functionality based on user roles.
 
-## Cloud Services
+**Supported Roles:**
 
-* Cloudinary (Media Storage)
+- Citizen
+- Admin
+- Super Admin
 
----
+### 🔔 Notification System
 
-# 📁 Project Structure
+- Email Notifications using Nodemailer
+- Real-Time Notifications using Socket.io
+- Complaint Status Update Alerts
+- Notifications when complaint resolution information is updated
 
+### 📷 Media Upload
+
+- Upload complaint images and videos.
+- Store uploaded media using Cloudinary.
+- Display complaint evidence and administrative resolution proof.
+
+## 🛠️ Technologies Used
+
+### Frontend
+
+- React.js
+- React Router DOM
+- Redux Toolkit
+- Axios
+- React Hook Form
+- Tailwind CSS
+- React Hot Toast
+
+### Backend
+
+- Node.js
+- Express.js
+- JWT Authentication
+- Mongoose
+- Multer
+- Socket.io
+- Nodemailer
+
+### Database
+
+- MongoDB Atlas
+
+### Cloud Services
+
+- Cloudinary – Image and Video Storage
+
+### Development Tools
+
+- Visual Studio Code
+- Git
+- GitHub
+- npm
+
+## 🏗️ Application Architecture
+
+The application follows a modular full-stack architecture with separate frontend and backend components.
+
+```text
+                    ┌──────────────────────┐
+                    │       Citizen       │
+                    │    Admin / Super    │
+                    │        Admin        │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │   React Frontend    │
+                    │  Redux Toolkit      │
+                    │  React Router       │
+                    │  Axios              │
+                    └──────────┬───────────┘
+                               │
+                         REST API / JWT
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │   Node.js + Express │
+                    │   Backend Server    │
+                    │   Authentication    │
+                    │   RBAC Middleware   │
+                    │   Complaint APIs     │
+                    │   Admin APIs         │
+                    └──────────┬───────────┘
+                               │
+                 ┌─────────────┴─────────────┐
+                 ▼                           ▼
+       ┌──────────────────┐       ┌──────────────────┐
+       │   MongoDB Atlas  │       │    Cloudinary    │
+       │  User & Complaint│       │  Media Storage   │
+       │      Data       │       │  Images & Videos │
+       └──────────────────┘       └──────────────────┘
+
+                 ┌────────────────────────────┐
+                 │    Socket.io / Nodemailer │
+                 │   Real-Time & Email Alerts│
+                 └────────────────────────────┘
 ```
-smart-civic-portal/
 
+## 📌 Complaint Workflow
+
+```text
+Citizen Creates Complaint
+          │
+          ▼
+      Submitted
+          │
+          ▼
+      Under Review
+          │
+          ▼
+      In Progress
+          │
+          ▼
+   Resolved / Rejected
+          │
+          ▼
+ Resolution Proof Uploaded
+          │
+          ▼
+ Citizen Receives Notification
+```
+
+## 📁 Project Structure
+
+```text
+smart-civic-portal/
+│
 ├── backend/
 │   ├── config/
 │   ├── controllers/
@@ -104,167 +216,179 @@ smart-civic-portal/
 └── README.md
 ```
 
----
+## ⚙️ Setup & Installation
 
-# 🔐 Authentication
+### Prerequisites
 
-The application uses JSON Web Tokens (JWT) for secure authentication.
+Make sure the following tools are installed:
 
-### Roles
+- Node.js
+- npm
+- Git
+- MongoDB Atlas Account
+- Cloudinary Account
 
-* Citizen
-* Admin
-* Super Admin
+### 1. Clone the Repository
 
-Role-Based Access Control (RBAC) ensures that users can only access authorized resources.
-
----
-
-# 📌 Complaint Workflow
-
-```
-Citizen Creates Complaint
-
-        ↓
-
-Submitted
-
-        ↓
-
-Under Review
-
-        ↓
-
-In Progress
-
-        ↓
-
-Resolved / Rejected
-
-        ↓
-
-Resolution Proof Uploaded
-
-        ↓
-
-Citizen Receives Notification
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd smart-civic-portal
 ```
 
----
-
-# 📷 Media Upload
-
-Users can upload:
-
-* Images
-* Videos
-
-Media files are stored securely using Cloudinary.
-
----
-
-# 🔔 Notifications
-
-The project supports:
-
-* Email Notifications (Nodemailer)
-* Real-Time Notifications (Socket.io)
-
-Users receive updates whenever complaint status changes.
-
----
-
-# 📊 Main Modules
-
-### Authentication
-
-* Register
-* Login
-* Protected Routes
-
-### Complaint Management
-
-* Create Complaint
-* View Complaint
-* Update Complaint
-* Delete Complaint
-
-### Community Features
-
-* Comments
-* Upvotes
-* Search
-* Filter
-
-### Admin Panel
-
-* Manage Complaints
-* Manage Users
-* Resolution Proof Upload
-* Status Management
-
----
-
-```
-
----
-
-## Backend Setup
+### 2. Backend Setup
 
 ```bash
 cd backend
-
 npm install
+```
 
+Create a `.env` file inside the backend directory and configure the required environment variables.
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+CLOUDINARY_CLOUD_NAME=your_cloudinary_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+EMAIL_USER=your_email_address
+EMAIL_PASS=your_email_app_password
+```
+
+Start the backend server:
+
+```bash
 npm start
 ```
 
----
+### 3. Frontend Setup
 
-## Frontend Setup
+Open a new terminal:
 
 ```bash
 cd frontend
-
 npm install
-
 npm run dev
 ```
 
+The frontend will run on the local development URL provided by Vite, usually:
+
+[http://localhost:5173](http://localhost:5173)
+
+**Note:** Configure the frontend API base URL to point to your local backend server when running locally.
+
+## 🌐 Live Application & Demonstration
+
+**Live Application:**
+
+[https://smart-civic-portal-frontend.onrender.com](https://smart-civic-portal-frontend.onrender.com)
+
+### Screenshots
+
+Add screenshots of your application to the repository and display them here.
+
+```markdown
+![Home Page](screenshots/home-page.png)
+
+![Citizen Dashboard](screenshots/citizen-dashboard.png)
+
+![Complaint Details](screenshots/complaint-details.png)
+
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+![Complaint Resolution](screenshots/complaint-resolution.png)
+```
+
+### Demo Video
+
+Add a short demonstration video or screen recording showing:
+
+- Citizen registration and login
+- Creating a civic complaint
+- Uploading complaint evidence
+- Tracking complaint status
+- Admin updating complaint status
+- Uploading resolution proof
+- Receiving notifications
+
+**Demo Video Link:** Add your video link here.
+
+## 🤖 AI Development Experience – Code0
+
+During the development of this project, **Code0 was used as an AI-assisted development tool** to support coding, debugging, feature implementation, and improving development efficiency.
+
+AI assistance helped streamline development tasks while maintaining the overall application architecture and functionality.
+
+### Specific Tasks Performed Using Code0
+
+1. **Frontend Component Development**
+
+   - Assisted in developing and refining React components.
+   - Improved UI structure and reusable component implementation.
+   - Supported responsive interface development using Tailwind CSS.
+
+2. **Backend API Development**
+
+   - Assisted in implementing Express.js API routes and controller logic.
+   - Helped structure complaint management and user management functionality.
+
+3. **Authentication & Role-Based Access Control**
+
+   - Assisted with JWT authentication implementation.
+   - Helped develop protected routes and role-based authorization logic.
+
+4. **Debugging & Error Resolution**
+
+   - Used AI assistance to identify and troubleshoot frontend and backend errors.
+   - Improved API integration and application functionality.
+
+5. **Feature Enhancement & Code Optimization**
+
+   - Assisted in refining complaint management workflows.
+   - Improved code readability, modularity, and maintainability.
+
+**AI Development Approach:**
+
+Code0 was used as a development assistant for coding support, debugging, and implementation guidance. The application's features were integrated and tested as part of the development process.
+
+## 📊 Learning Outcomes
+
+This project demonstrates practical experience in:
+
+- Full-Stack MERN Development
+- REST API Design and Integration
+- JWT Authentication
+- Role-Based Access Control
+- Redux Toolkit State Management
+- MongoDB and Mongoose
+- Socket.io Real-Time Communication
+- Cloudinary Media Upload Integration
+- Nodemailer Email Notifications
+- Responsive UI Development
+- Modular Application Architecture
+- Git and GitHub Version Control
+- AI-Assisted Software Development
+
+## 🔮 Future Improvements
+
+- Google Maps Integration
+- Complaint Heat Map Visualization
+- AI-Based Complaint Category Suggestion
+- Public Transparency Dashboard
+- Dark Mode
+- Progressive Web Application (PWA)
+- Multi-Language Support
+
+## 👨‍💻 Author
+
+**Sahil Lalge**
+
+Full Stack MERN Developer
+
+Focused on building scalable, user-friendly, and impactful web applications.
+
 ---
 
+⭐ If you find this project useful, consider giving the repository a star!
 
-# 📈 Future Improvements
-
-* Google Maps Integration
-* Complaint Heat Map
-* AI Complaint Category Suggestion
-* Public Transparency Dashboard
-* Dark Mode
-* Progressive Web App (PWA)
-* Multi-language Support
-
----
-
-# 💡 Learning Outcomes
-
-This project demonstrates practical knowledge of:
-
-* MERN Stack Development
-* REST API Design
-* JWT Authentication
-* Role-Based Access Control
-* Redux State Management
-* Socket.io Integration
-* Cloudinary File Upload
-* MongoDB & Mongoose
-* Responsive UI Design
-* Full-Stack Project Architecture
-
----
-
-# 👨‍💻 Author
-
-**Sudarshan Lande**
-
-Passionate Full Stack MERN Developer focused on building scalable, user-friendly, and impactful web applications.
+**Live Demo:** [https://smart-civic-portal-frontend.onrender.com](https://smart-civic-portal-frontend.onrender.com)
